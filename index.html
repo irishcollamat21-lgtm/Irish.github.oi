@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Pastry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --primary: #e86aa3;
+  --secondary: #fce4ec;
+  --dark: #2b2b2b;
+  --gray: #6f6f6f;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: var(--secondary);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+header {
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 15px 0 20px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.home {
+  min-height: 90vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.home-content h2 {
+  font-size: 56px;
+  margin-bottom: 15px;
+}
+
+.home-content p {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.home-btn {
+  padding: 14px 36px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.div1 {
+  background-color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  margin: 60px 0 40px;
+}
+
+.div1 h1 {
+  font-family: cursive;
+  color: bisque;
+  font-size: 36px;
+}
+
+#recipes {
+  background: var(--white);
+  padding: 90px 8%;
+}
+
+#recipes h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 50px;
+}
+
+.recipe-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.recipe-card {
+  background: var(--secondary);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  padding-bottom: 20px;
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.recipe-card div {
+  padding: 20px;
+}
+
+.recipe-card h3 {
+  margin-bottom: 8px;
+}
+
+.recipe-card p {
+  color: var(--gray);
+  font-size: 15px;
+}
+
+.recipe-details {
+  margin-top: 15px;
+  text-align: left;
+  font-size: 14px;
+  color: #444;
+}
+
+.recipe-details h4 {
+  margin: 10px 0 5px;
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.recipe-details ul {
+  padding-left: 18px;
+  margin-bottom: 10px;
+}
+
+#about {
+  padding: 90px 10%;
+  background: linear-gradient(to right, #fce4ec, #f8bbd0);
+}
+
+.about-box {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 50px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+#contact {
+  background: var(--white);
+  padding: 90px 8%;
+}
+
+#contact h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-form {
+  max-width: 520px;
+  margin: auto;
+  background: var(--secondary);
+  padding: 35px;
+  border-radius: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 8px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  background: var(--dark);
+  color: #ccc;
+  text-align: center;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Sweet Pastry</div>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#recipes">Recipes</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="home" id="home">
+<div class="home-content">
+<h2>Delight in Every Bite</h2>
+<p>Beautifully crafted pastry recipes made simple for everyone</p>
+<a href="#recipes" class="home-btn">Explore Recipes</a>
+</div>
+</section>
+
+<section id="recipes">
+<h2>Our Top Recipes</h2>
+
+<!-- MAIN DISH -->
+<div class="div1"><h1>Main Dish</h1></div>
+<div class="recipe-grid">
+
+<div class="recipe-card">
+<img src="2315652-f40e806b10484788a0f5e29fb1e38adc.webp" alt="Grilled Chicken">
+<div>
+<h3>Grilled Herb Chicken</h3>
+<p>Juicy grilled chicken with herbs.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>2 chicken breasts</li>
+<li>1 tbsp olive oil</li>
+<li>Mixed herbs</li>
+<li>Salt & pepper</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Marinate chicken.<br>
+2. Preheat grill.<br>
+3. Cook 6–7 mins each side.<br>
+4. Serve hot.
+</p>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<img src="img_9240.webp" alt="Creamy Pasta">
+<div>
+<h3>Creamy Garlic Pasta</h3>
+<p>Rich pasta with garlic cream sauce.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>200g pasta</li>
+<li>1 cup cream</li>
+<li>2 cloves garlic</li>
+<li>Parmesan cheese</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Boil pasta.<br>
+2. Sauté garlic.<br>
+3. Add cream & cheese.<br>
+4. Mix with pasta.
+</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- APPETIZER -->
+<div class="div1"><h1>Appetizer</h1></div>
+<div class="recipe-grid">
+
+<div class="recipe-card">
+<img src="images (1).jpg" alt="Bruschetta">
+<div>
+<h3>Tomato Bruschetta</h3>
+<p>Fresh tomato on crispy bread.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>Baguette slices</li>
+<li>Tomatoes</li>
+<li>Basil</li>
+<li>Olive oil</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Toast bread.<br>
+2. Mix tomatoes & basil.<br>
+3. Spoon over bread.<br>
+4. Drizzle olive oil.
+</p>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<img src="Vegetable-Spring-Rolls-2-1.jpg" alt="Spring Rolls">
+<div>
+<h3>Vegetable Spring Rolls</h3>
+<p>Crispy rolls filled with veggies.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>Spring roll wrappers</li>
+<li>Cabbage</li>
+<li>Carrots</li>
+<li>Soy sauce</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Fill wrappers.<br>
+2. Roll tightly.<br>
+3. Deep fry until golden.<br>
+4. Serve with dip.
+</p>
+</div>
+</div>
+</div>
+
+</div>
+<!-- DESSERT -->
+<div class="div1"><h1>Dessert</h1></div>
+<div class="recipe-grid">
+
+<div class="recipe-card">
+<img src="cake.jpg" alt="Chocolate Cake">
+<div>
+<h3>Chocolate Cake</h3>
+<p>Rich and moist chocolate layered cake.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>2 cups flour</li>
+<li>1 cup cocoa powder</li>
+<li>1½ cups sugar</li>
+<li>2 eggs</li>
+<li>1 cup milk</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Preheat oven to 180°C.<br>
+2. Mix dry ingredients.<br>
+3. Add wet ingredients and mix well.<br>
+4. Bake for 30–35 minutes.<br>
+5. Let cool and serve.
+</p>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<img src="origin.jpg" alt="Ice Cream Sundae">
+<div>
+<h3>Ice Cream Sundae</h3>
+<p>Classic vanilla ice cream with toppings.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>2 scoops vanilla ice cream</li>
+<li>Chocolate syrup</li>
+<li>Whipped cream</li>
+<li>Cherries</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Scoop ice cream into bowl.<br>
+2. Pour chocolate syrup.<br>
+3. Add whipped cream.<br>
+4. Top with cherry and serve.
+</p>
+</div>
+</div>
+</div>
+
+</div>
+
+
+<!-- DRINKS -->
+<div class="div1"><h1>Drinks</h1></div>
+<div class="recipe-grid">
+
+<div class="recipe-card">
+<img src="starwberrry.jpg" alt="Strawberry Smoothie">
+<div>
+<h3>Strawberry Smoothie</h3>
+<p>Refreshing fruity smoothie.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>Fresh strawberries</li>
+<li>1 cup milk</li>
+<li>Honey</li>
+<li>Ice cubes</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Add ingredients to blender.<br>
+2. Blend until smooth.<br>
+3. Serve chilled.
+</p>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<img src="coffe.jpg" alt="Iced Coffee">
+<div>
+<h3>Iced Coffee</h3>
+<p>Cool and energizing drink.</p>
+<div class="recipe-details">
+<h4>Ingredients:</h4>
+<ul>
+<li>1 cup brewed coffee</li>
+<li>Milk</li>
+<li>Sugar</li>
+<li>Ice</li>
+</ul>
+<h4>Procedure:</h4>
+<p>
+1. Brew coffee.<br>
+2. Add sugar & milk.<br>
+3. Pour over ice.<br>
+4. Stir and enjoy.
+</p>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+<div class="about-box">
+<h2>About Sweet Pastry</h2>
+<p>
+Sweet Pastry is a website designed for students and beginners Develop by Irish Collamat
+who love FOODS and want professional-looking, easy-to-follow recipes.
+</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button>Send Message</button>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2026 Sweet Pastry. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
